@@ -1,0 +1,13 @@
+# application-test.yml
+# Test profile – inherits H2 datasource from application.yml.
+# Overrides below ensure a clean isolated DB state per test run.
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop   # fresh schema for every test run
+    show-sql: true
+
+  h2:
+    console:
+      enabled: false          # no console needed during automated tests
